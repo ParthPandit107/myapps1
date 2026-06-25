@@ -1,0 +1,13 @@
+---
+- name: Deploy JAR
+  hosts: local
+ 
+  tasks:
+    - name: Copy JAR file
+      copy:
+        src: /mnt/c/ProgramData/Jenkins/.jenkins/workspace/Devops/target/Maven-Gradle-1.0-SNAPSHOT.jar
+        dest: /home/verma/ansible/app.jar
+        mode: '0755'
+ 
+    - name: Run JAR file
+      shell: nohup java -jar /home/verma/ansible/app.jar > app.log 2>&1 &
